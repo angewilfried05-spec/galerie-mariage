@@ -18,6 +18,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from("albums")
     .select("id, name, position, created_at, photos(count)")
+    .is("deleted_at", null)
     .is("photos.deleted_at", null)
     .order("position", { ascending: true });
 
@@ -45,7 +46,8 @@ export async function POST(request: NextRequest) {
   const supabase = createServiceClient();
   const { data: existants } = await supabase
     .from("albums")
-    .select("position");
+    .select("position")
+    .is("deleted_at", null);
 
   const { data: album, error } = await supabase
     .from("albums")

@@ -35,7 +35,8 @@ create table public.albums (
   id         uuid primary key default gen_random_uuid(),
   name       text not null check (char_length(name) between 1 and 80),
   position   int  not null default 0,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz   -- suppression douce : photos gardées en corbeille
 );
 
 -- ── Photos ──────────────────────────────────────────────────────────

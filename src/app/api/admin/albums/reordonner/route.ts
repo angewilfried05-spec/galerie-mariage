@@ -22,7 +22,10 @@ export async function POST(request: NextRequest) {
   const supabase = createServiceClient();
 
   // Ne met à jour que des albums existants.
-  const { data: existants } = await supabase.from("albums").select("id");
+  const { data: existants } = await supabase
+    .from("albums")
+    .select("id")
+    .is("deleted_at", null);
   const idsValides = new Set((existants ?? []).map((a) => a.id));
   const updates = buildReorderUpdates(
     (orderedIds as string[]).filter((id) => idsValides.has(id)),

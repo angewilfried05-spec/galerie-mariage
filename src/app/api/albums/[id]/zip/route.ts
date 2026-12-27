@@ -38,6 +38,7 @@ export async function GET(
     .from("albums")
     .select("name")
     .eq("id", id)
+    .is("deleted_at", null)
     .single();
   if (!album) {
     return NextResponse.json({ error: "album_inconnu" }, { status: 404 });

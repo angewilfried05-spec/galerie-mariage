@@ -5,6 +5,7 @@
  */
 
 import {
+  DeleteObjectsCommand,
   GetObjectCommand,
   PutObjectCommand,
   S3Client,
@@ -60,4 +61,21 @@ export function signerUrlLecture(
     }),
     { expiresIn },
   );
+}
+
+/**
+ * Suppression définitive d'objets R2 (corbeille purgée).
+ * DeleteObjects accepte au plus 1000 clés par appel — on découpe.
+ * Les suppressions sont gratuites sur R2.
+ */
+export async function supprimerObjets(keys: string[]): Promise<void> {
+  for (let i = 0; i < keys.length; i += 1000) {
+    const lot = keys.slice(i, i + 1000);
+    await r2().send(
+      new DeleteObjectsCommand({
+        Bucket: serverEnv.r2BucketName(),
+        Delete: { Objects: lot.map((Key) => ({ Key })) },
+      }),
+    );
+  }
 }

@@ -72,5 +72,5 @@ npm run build   # vérification production
 - [x] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
 - [x] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
 - [x] Étape 6 — favoris + téléchargements ZIP
-- [ ] Étape 7 — corbeille 30 jours + purge
+- [x] Étape 7 — corbeille 30 jours + purge cron
 - [ ] Étape 8 — export complet + guide de déploiement

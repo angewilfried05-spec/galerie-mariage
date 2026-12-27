@@ -15,6 +15,7 @@ export async function GET() {
     supabase
       .from("albums")
       .select("id, name, position, photos(count)")
+      .is("deleted_at", null)
       .is("photos.deleted_at", null)
       .order("position", { ascending: true }),
     supabase

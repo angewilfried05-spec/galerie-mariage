@@ -11,6 +11,7 @@ export default async function Albums() {
   const { data: albums } = await supabase
     .from("albums")
     .select("id, name, position, created_at, photos(count)")
+    .is("deleted_at", null)
     .is("photos.deleted_at", null)
     .order("position", { ascending: true });
 

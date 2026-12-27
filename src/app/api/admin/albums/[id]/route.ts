@@ -35,8 +35,8 @@ export async function PATCH(
 }
 
 /**
- * Supprimer un album : ses photos partent en corbeille
- * (deleted_at) plutôt que d'être détruites.
+ * Supprimer un album : suppression DOUCE (deleted_at) — l'album disparaît
+ * des listes mais ses photos partent en corbeille, restaurables 30 jours.
  */
 export async function DELETE(
   _request: NextRequest,
@@ -49,10 +49,11 @@ export async function DELETE(
 
   const { id } = await params;
   const supabase = createServiceClient();
+  const maintenant = new Date().toISOString();
 
   const { error: errPhotos } = await supabase
     .from("photos")
-    .update({ deleted_at: new Date().toISOString() })
+    .update({ deleted_at: maintenant })
     .eq("album_id", id)
     .is("deleted_at", null);
 
@@ -60,7 +61,10 @@ export async function DELETE(
     return NextResponse.json({ error: "erreur_interne" }, { status: 500 });
   }
 
-  const { error } = await supabase.from("albums").delete().eq("id", id);
+  const { error } = await supabase
+    .from("albums")
+    .update({ deleted_at: maintenant })
+    .eq("id", id);
   if (error) {
     return NextResponse.json({ error: "erreur_interne" }, { status: 500 });
   }

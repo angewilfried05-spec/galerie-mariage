@@ -83,6 +83,39 @@ export default function GalerieClient({
     });
   }
 
+  async function supprimerPhoto(photo: PhotoGalerie) {
+    if (
+      !window.confirm(
+        `Mettre « ${photo.file_name} » à la corbeille ? Restaurable 30 jours.`,
+      )
+    ) {
+      return;
+    }
+    const res = await fetch(`/api/admin/photos/${photo.id}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      setErreur("Suppression impossible.");
+      return;
+    }
+    const nouvelles = photos.filter((p) => p.id !== photo.id);
+    cache.current.set(albumActif!, nouvelles);
+    setPhotos(nouvelles);
+    setFavoris((prev) => {
+      const s = new Set(prev);
+      s.delete(photo.id);
+      return s;
+    });
+    if (indexVisionneuse !== null) {
+      const visibles = filtreFavoris
+        ? nouvelles.filter((p) => favoris.has(p.id))
+        : nouvelles;
+      if (visibles.length === 0) setIndexVisionneuse(null);
+      else if (indexVisionneuse >= visibles.length)
+        setIndexVisionneuse(visibles.length - 1);
+    }
+  }
+
   async function telechargerAlbum() {
     const album = albums.find((a) => a.id === albumActif);
     if (!album) return;
@@ -216,6 +249,10 @@ export default function GalerieClient({
           estFavori={favoris.has(photosVisibles[indexVisionneuse].id)}
           onToggleFavori={() =>
             basculerFavori(photosVisibles[indexVisionneuse].id)
+          }
+          peutSupprimer={role === "admin"}
+          onSupprimer={() =>
+            supprimerPhoto(photosVisibles[indexVisionneuse])
           }
           onNaviguer={setIndexVisionneuse}
           onFermer={() => setIndexVisionneuse(null)}

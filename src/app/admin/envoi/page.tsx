@@ -11,6 +11,7 @@ export default async function Envoi() {
   const { data: albums } = await supabase
     .from("albums")
     .select("id, name")
+    .is("deleted_at", null)
     .order("position", { ascending: true });
 
   return (

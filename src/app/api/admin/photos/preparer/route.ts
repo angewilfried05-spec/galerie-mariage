@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     .from("albums")
     .select("id")
     .eq("id", albumId)
+    .is("deleted_at", null)
     .single();
   if (!album) {
     return NextResponse.json({ error: "album_inconnu" }, { status: 404 });

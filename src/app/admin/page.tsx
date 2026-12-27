@@ -16,8 +16,8 @@ const sections: { titre: string; description: string; etape: string; lien: strin
   {
     titre: "Corbeille",
     description: "Photos supprimées, restaurables pendant 30 jours.",
-    etape: "Étape 7",
-    lien: null,
+    etape: "Étape 7 ✔",
+    lien: "/admin/corbeille",
   },
   {
     titre: "Réglages",

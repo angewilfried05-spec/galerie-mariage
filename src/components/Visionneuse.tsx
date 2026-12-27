@@ -22,6 +22,8 @@ interface Props {
   intervalleDiaporama: number;
   estFavori: boolean;
   onToggleFavori: () => void;
+  peutSupprimer?: boolean;
+  onSupprimer?: () => void;
   onNaviguer: (index: number) => void;
   onFermer: () => void;
 }
@@ -34,6 +36,8 @@ export default function Visionneuse({
   intervalleDiaporama,
   estFavori,
   onToggleFavori,
+  peutSupprimer,
+  onSupprimer,
   onNaviguer,
   onFermer,
 }: Props) {
@@ -132,6 +136,15 @@ export default function Visionneuse({
           >
             {estFavori ? "♥" : "♡"}
           </button>
+          {peutSupprimer && onSupprimer && (
+            <button
+              onClick={onSupprimer}
+              className="text-sm text-ivoire/80 hover:text-terracotta"
+              aria-label="Mettre à la corbeille"
+            >
+              Corbeille
+            </button>
+          )}
           {peutTelecharger && (
             <button
               onClick={telecharger}
