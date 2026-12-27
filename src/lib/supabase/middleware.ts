@@ -1,11 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env";
+import { GUEST_COOKIE, verifyGuestToken } from "@/lib/session";
 
 /**
  * Rafraîchit la session Supabase et protège les routes.
- * /admin/*  → redirige vers /connexion si non connecté
+ * /admin/*   → session admin requise (sinon /connexion)
  * /connexion → redirige vers /admin si déjà connecté
+ * /galerie/* → session admin OU cookie invité valide (sinon /)
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -47,6 +49,16 @@ export async function updateSession(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin";
     return NextResponse.redirect(url);
+  }
+
+  if (!user && path.startsWith("/galerie")) {
+    const token = request.cookies.get(GUEST_COOKIE)?.value;
+    const sessionInvite = token ? await verifyGuestToken(token) : null;
+    if (!sessionInvite) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      return NextResponse.redirect(url);
+    }
   }
 
   return response;

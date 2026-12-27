@@ -46,7 +46,7 @@ npm run build   # vérification production
 ## Avancement
 
 - [x] Étape 1 — fondations : schéma + RLS, auth admin, design system
-- [ ] Étape 2 — code d'accès invité (hash, limite d'essais, cookie signé)
+- [x] Étape 2 — code d'accès invité (hash scrypt, limite d'essais, cookie signé)
 - [ ] Étape 3 — albums (créer, renommer, réordonner)
 - [ ] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
 - [ ] Étape 5 — galerie (grille, plein écran, swipe, diaporama)

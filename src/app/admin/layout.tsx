@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import BoutonDeconnexion from "@/components/BoutonDeconnexion";
 
@@ -9,6 +10,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await connection(); // pas de prérendu au build : session lue à la requête
   const { profile } = await requireAdmin();
 
   return (
