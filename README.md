@@ -36,6 +36,27 @@ dépôt — le fichier `.env.local` est ignoré par Git).
 Base de données : exécuter `supabase/schema.sql` dans le SQL Editor
 Supabase, puis créer l'utilisateur admin (Authentication > Users).
 
+### CORS du bucket R2 (obligatoire pour les envois)
+
+Le navigateur envoie les fichiers directement vers R2 : le bucket doit
+autoriser le domaine du site. Dans Cloudflare → R2 → votre bucket →
+Settings → CORS Policy :
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "https://votre-domaine.vercel.app",
+      "http://localhost:3000"
+    ],
+    "AllowedMethods": ["PUT", "GET", "HEAD"],
+    "AllowedHeaders": ["content-type"],
+    "ExposeHeaders": ["etag"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
 ## Tests
 
 ```bash
@@ -48,7 +69,7 @@ npm run build   # vérification production
 - [x] Étape 1 — fondations : schéma + RLS, auth admin, design system
 - [x] Étape 2 — code d'accès invité (hash scrypt, limite d'essais, cookie signé)
 - [x] Étape 3 — albums (créer, renommer, réordonner, supprimer)
-- [ ] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
+- [x] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
 - [ ] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
 - [ ] Étape 6 — favoris + téléchargements ZIP
 - [ ] Étape 7 — corbeille 30 jours + purge

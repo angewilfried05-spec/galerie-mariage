@@ -10,8 +10,8 @@ const sections: { titre: string; description: string; etape: string; lien: strin
   {
     titre: "Envoi de photos",
     description: "Glisser-déposer par lots, progression, reprise en cas de coupure.",
-    etape: "Étape 4",
-    lien: null,
+    etape: "Étape 4 ✔",
+    lien: "/admin/envoi",
   },
   {
     titre: "Corbeille",
