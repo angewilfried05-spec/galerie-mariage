@@ -23,3 +23,15 @@ export function nomZipExport(): string {
 export function nomEntreeZip(fileName: string, index: number): string {
   return `${String(index + 1).padStart(4, "0")}-${sanitizeFileName(fileName)}`;
 }
+
+/**
+ * Chemin d'une entrée dans l'export complet : rangée par album.
+ * ("La Dot", "IMG_1.JPG", 2) → "la-dot/0003-img_1.jpg"
+ */
+export function cheminEntreeExport(
+  albumName: string,
+  fileName: string,
+  indexDansAlbum: number,
+): string {
+  return `${sanitizeFileName(albumName)}/${nomEntreeZip(fileName, indexDansAlbum)}`;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nomEntreeZip, nomZipAlbum } from "@/lib/zip";
+import { cheminEntreeExport, nomEntreeZip, nomZipAlbum } from "@/lib/zip";
 
 describe("nomZipAlbum", () => {
   it("produit un nom de fichier sûr", () => {
@@ -20,6 +20,17 @@ describe("nomEntreeZip", () => {
   it("nettoie les noms compliqués", () => {
     expect(nomEntreeZip("Ma Photo Été.PNG", 4)).toBe(
       "0005-ma-photo-ete.png",
+    );
+  });
+});
+
+describe("cheminEntreeExport", () => {
+  it("range par album avec numérotation", () => {
+    expect(cheminEntreeExport("La Dot", "IMG_1.JPG", 2)).toBe(
+      "la-dot/0003-img_1.jpg",
+    );
+    expect(cheminEntreeExport("Cérémonie", "a.jpg", 0)).toBe(
+      "ceremonie/0001-a.jpg",
     );
   });
 });

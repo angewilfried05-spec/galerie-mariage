@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import FormulaireReglages from "@/components/FormulaireReglages";
+import BoutonExport from "@/components/BoutonExport";
 
 export const instant = false;
 
@@ -27,6 +28,9 @@ export default async function Reglages() {
           codeConfigure={typeof get("guest_code_hash") === "string"}
           telechargementInvite={get("guest_can_download") === true}
         />
+      </div>
+      <div className="mt-4 rounded-2xl border border-sable-fonce bg-white/60 p-6">
+        <BoutonExport />
       </div>
     </div>
   );

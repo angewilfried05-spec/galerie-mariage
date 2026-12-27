@@ -11,16 +11,31 @@ célébré le 15 août 2026 à Soungassi (Dimbokro, Côte d'Ivoire).
 - **Vercel** : hébergement
 - **Vitest** : tests unitaires (droits d'accès notamment)
 
+## Fonctionnalités
+
+- **Accès privé** : compte admin pour les mariés, code d'accès pour les
+  invités (hashé scrypt, 5 essais puis blocage 15 min, session 72 h)
+- **Albums** : créer, renommer, réordonner, supprimer (corbeille)
+- **Envoi par lots** : glisser-déposer de centaines de photos,
+  progression, reprise (doublons ignorés automatiquement)
+- **Dérivés automatiques** : WebP web (~1920px) + miniature (~400px)
+  générés dans le navigateur — **EXIF/GPS supprimés** des versions
+  partagées, original intact
+- **Galerie** : grille lazy, visionneuse plein écran, balayage tactile,
+  diaporama, favoris
+- **Téléchargements** : photo seule ou album en ZIP assemblé dans le
+  navigateur (original pour les mariés, web pour les invités si activé)
+- **Corbeille** : restauration 30 jours, purge automatique (cron Vercel)
+- **Export complet** des originaux rangés par album
+
 ## Principes
 
 - Les photos ne transitent **jamais** par Vercel : le navigateur
   téléverse/télécharge directement vers R2 via des URLs signées
   générées côté serveur après vérification des droits.
-- Les miniatures et versions web (WebP, sans données GPS/EXIF) sont
-  générées **dans le navigateur** avant l'envoi — l'original reste intact.
-- Invités : code d'accès partagé (hashé, jamais stocké en clair),
-  session par cookie signé, limitation des tentatives.
-- Mariés : compte administrateur Supabase (e-mail + mot de passe).
+- Aucune photo accessible sans authentification : bucket privé,
+  URLs courtes, matrice des droits dans `src/lib/authorization.ts`.
+- Aucune clé secrète dans le dépôt ; aucune vraie photo dans le dépôt.
 
 ## Démarrage en local
 
@@ -57,11 +72,29 @@ Settings → CORS Policy :
 ]
 ```
 
+## Déploiement
+
+Guide complet pour débutant (comptes, clés, CORS, premier envoi,
+coûts) : **[GUIDE-DEPLOIEMENT.md](GUIDE-DEPLOIEMENT.md)**
+
 ## Tests
 
 ```bash
-npm test        # Vitest — matrice des droits, helpers de stockage
+npm test        # Vitest — droits, codes, albums, envoi, galerie, corbeille
 npm run build   # vérification production
+npm run lint
+```
+
+## Structure
+
+```
+src/
+  app/            pages (/, /connexion, /galerie, /admin/*) + routes API
+  components/     UI client (galerie, visionneuse, envoi, corbeille…)
+  lib/            logique : env, auth, session, invite, albums, upload,
+                  r2, storage, zip, corbeille, authorization (droits)
+supabase/         schema.sql + migrations/
+tests/            tests Vitest des fonctions pures
 ```
 
 ## Avancement
@@ -73,4 +106,4 @@ npm run build   # vérification production
 - [x] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
 - [x] Étape 6 — favoris + téléchargements ZIP
 - [x] Étape 7 — corbeille 30 jours + purge cron
-- [ ] Étape 8 — export complet + guide de déploiement
+- [x] Étape 8 — export complet + guide de déploiement
