@@ -89,3 +89,17 @@ export async function getSessionInfo(): Promise<SessionInfo> {
 
   return { role: "anonyme" };
 }
+
+/**
+ * Identifiant « propriétaire » pour les favoris :
+ * 'user:<uuid>' (marié) ou 'guest:<uuid>' (session invitée).
+ */
+export function ownerFromSession(session: SessionInfo): string | null {
+  if (session.role === "admin" && session.userId) {
+    return `user:${session.userId}`;
+  }
+  if (session.role === "invite" && session.guestSessionId) {
+    return `guest:${session.guestSessionId}`;
+  }
+  return null;
+}

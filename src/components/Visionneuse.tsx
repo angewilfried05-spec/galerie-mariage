@@ -20,6 +20,8 @@ interface Props {
   role: Role;
   peutTelecharger: boolean;
   intervalleDiaporama: number;
+  estFavori: boolean;
+  onToggleFavori: () => void;
   onNaviguer: (index: number) => void;
   onFermer: () => void;
 }
@@ -30,6 +32,8 @@ export default function Visionneuse({
   role,
   peutTelecharger,
   intervalleDiaporama,
+  estFavori,
+  onToggleFavori,
   onNaviguer,
   onFermer,
 }: Props) {
@@ -120,6 +124,14 @@ export default function Visionneuse({
           {index + 1} / {total}
         </span>
         <div className="flex items-center gap-4">
+          <button
+            onClick={onToggleFavori}
+            className={`text-xl ${estFavori ? "text-terracotta" : "text-ivoire/60"} hover:text-terracotta`}
+            aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
+            aria-pressed={estFavori}
+          >
+            {estFavori ? "♥" : "♡"}
+          </button>
           {peutTelecharger && (
             <button
               onClick={telecharger}

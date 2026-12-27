@@ -71,6 +71,6 @@ npm run build   # vérification production
 - [x] Étape 3 — albums (créer, renommer, réordonner, supprimer)
 - [x] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
 - [x] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
-- [ ] Étape 6 — favoris + téléchargements ZIP
+- [x] Étape 6 — favoris + téléchargements ZIP
 - [ ] Étape 7 — corbeille 30 jours + purge
 - [ ] Étape 8 — export complet + guide de déploiement
