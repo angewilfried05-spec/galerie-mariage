@@ -70,7 +70,7 @@ npm run build   # vérification production
 - [x] Étape 2 — code d'accès invité (hash scrypt, limite d'essais, cookie signé)
 - [x] Étape 3 — albums (créer, renommer, réordonner, supprimer)
 - [x] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
-- [ ] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
+- [x] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
 - [ ] Étape 6 — favoris + téléchargements ZIP
 - [ ] Étape 7 — corbeille 30 jours + purge
 - [ ] Étape 8 — export complet + guide de déploiement
