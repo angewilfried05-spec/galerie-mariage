@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Palette inspirée d'un mariage traditionnel ivoirien */
+  --color-ivoire: #faf5ec;
+  --color-sable: #f3e7d2;
+  --color-sable-fonce: #e6d2b3;
+  --color-dore: #c9a24b;
+  --color-dore-clair: #e3c77e;
+  --color-dore-fonce: #a8852f;
+  --color-terracotta: #b0552f;
+  --color-brique: #7c3a2d;
+  --color-brun: #3b2a20;
+  --color-nuit: #241a14;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-titre: var(--font-playfair), Georgia, serif;
+  --font-texte: var(--font-jost), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivoire);
+  color: var(--color-brun);
+  font-family: var(--font-texte);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titre);
 }

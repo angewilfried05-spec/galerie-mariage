@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Galerie privée — Wilfried & Dolores
 
-## Getting Started
+Site privé pour conserver et revoir les photos du mariage traditionnel,
+célébré le 15 août 2026 à Soungassi (Dimbokro, Côte d'Ivoire).
 
-First, run the development server:
+## Stack
+
+- **Next.js** (App Router) · TypeScript · Tailwind CSS
+- **Supabase** : authentification (mariés) + base de données (métadonnées)
+- **Cloudflare R2** : stockage privé des photos, accès par URLs signées
+- **Vercel** : hébergement
+- **Vitest** : tests unitaires (droits d'accès notamment)
+
+## Principes
+
+- Les photos ne transitent **jamais** par Vercel : le navigateur
+  téléverse/télécharge directement vers R2 via des URLs signées
+  générées côté serveur après vérification des droits.
+- Les miniatures et versions web (WebP, sans données GPS/EXIF) sont
+  générées **dans le navigateur** avant l'envoi — l'original reste intact.
+- Invités : code d'accès partagé (hashé, jamais stocké en clair),
+  session par cookie signé, limitation des tentatives.
+- Mariés : compte administrateur Supabase (e-mail + mot de passe).
+
+## Démarrage en local
 
 ```bash
+npm install
+cp .env.example .env.local   # puis remplir les valeurs
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variables requises : voir `.env.example` (aucune clé secrète dans le
+dépôt — le fichier `.env.local` est ignoré par Git).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Base de données : exécuter `supabase/schema.sql` dans le SQL Editor
+Supabase, puis créer l'utilisateur admin (Authentication > Users).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tests
 
-## Learn More
+```bash
+npm test        # Vitest — matrice des droits, helpers de stockage
+npm run build   # vérification production
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Avancement
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Étape 1 — fondations : schéma + RLS, auth admin, design system
+- [ ] Étape 2 — code d'accès invité (hash, limite d'essais, cookie signé)
+- [ ] Étape 3 — albums (créer, renommer, réordonner)
+- [ ] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
+- [ ] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
+- [ ] Étape 6 — favoris + téléchargements ZIP
+- [ ] Étape 7 — corbeille 30 jours + purge
+- [ ] Étape 8 — export complet + guide de déploiement
