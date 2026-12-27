@@ -4,8 +4,8 @@ const sections: { titre: string; description: string; etape: string; lien: strin
   {
     titre: "Albums",
     description: "Préparatifs, Cérémonie, Dot, Famille, Réception — à créer et réordonner.",
-    etape: "Étape 3",
-    lien: null,
+    etape: "Étape 3 ✔",
+    lien: "/admin/albums",
   },
   {
     titre: "Envoi de photos",

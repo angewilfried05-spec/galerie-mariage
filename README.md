@@ -47,7 +47,7 @@ npm run build   # vérification production
 
 - [x] Étape 1 — fondations : schéma + RLS, auth admin, design system
 - [x] Étape 2 — code d'accès invité (hash scrypt, limite d'essais, cookie signé)
-- [ ] Étape 3 — albums (créer, renommer, réordonner)
+- [x] Étape 3 — albums (créer, renommer, réordonner, supprimer)
 - [ ] Étape 4 — envoi par lots (dérivés client, URLs signées, reprise)
 - [ ] Étape 5 — galerie (grille, plein écran, swipe, diaporama)
 - [ ] Étape 6 — favoris + téléchargements ZIP
