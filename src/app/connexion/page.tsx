@@ -28,7 +28,8 @@ export default function Connexion() {
       }
       router.push("/admin");
       router.refresh();
-    } catch {
+    } catch (e) {
+      console.error("[connexion]", e);
       setErreur("Connexion impossible. Réessayez.");
     } finally {
       setChargement(false);
