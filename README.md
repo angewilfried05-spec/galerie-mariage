@@ -5,10 +5,10 @@ célébré le 15 août 2026 à Soungassi (Dimbokro, Côte d'Ivoire).
 
 ## Stack
 
-- **Next.js** (App Router) · TypeScript · Tailwind CSS
+- **Next.js** (App Router) · TypeScript · Tailwind CSS — déployé via **vinext** (réimplémentation de l'API Next sur Vite)
 - **Supabase** : authentification (mariés) + base de données (métadonnées)
 - **Cloudflare R2** : stockage privé des photos, accès par URLs signées
-- **Vercel** : hébergement
+- **Cloudflare Workers** : hébergement (`galerie-mariage.mariage-wd-2026.workers.dev`) ; un mini-Worker `galerie-purge-cron` appelle `/api/cron/purge` chaque jour à 3 h UTC
 - **Vitest** : tests unitaires (droits d'accès notamment)
 
 ## Fonctionnalités
@@ -73,6 +73,18 @@ Settings → CORS Policy :
 ```
 
 ## Déploiement
+
+Le site est déployé sur **Cloudflare Workers** via vinext :
+
+```bash
+npm run dev:vinext      # dev vinext (port 3001)
+npm run build:vinext    # build de production
+npm run deploy:vinext   # build + déploiement (nécessite `npx cf auth login`)
+```
+
+Les secrets du Worker sont gérés dans Cloudflare (Workers → Settings →
+Variables and Secrets). `vercel.json` reste présent pour un éventuel
+déploiement Vercel alternatif.
 
 Guide complet pour débutant (comptes, clés, CORS, premier envoi,
 coûts) : **[GUIDE-DEPLOIEMENT.md](GUIDE-DEPLOIEMENT.md)**
